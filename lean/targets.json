@@ -24,6 +24,30 @@
           "value": "每个矩阵维数上的统一估计，在密度的最小特征值趋近于零时仍控制 Alhasan–Fawwaz 商。所求上界只依赖矩阵维数。"
         }
       },
+      "review": {
+        "boundary_cases": "Includes n = 1 and scalar densities, all positive scalings, and singular nonzero tests.",
+        "correspondence": {
+          "conclusion": "For each n, some finite C ≥ 0 bounds the real supremum for every permitted density.",
+          "correspondence": "The quantifier order in wishpool_target_prop selects C before ρ. The definitions express the identical quotient set, and Nonempty and IsLUB make the supremum explicit.",
+          "definitions": "Sections 3.1 and 5.12 determine the density, trace, modulus, admissible pairs, and supremum. The finite-dimensional C*-algebra absolute value CFC.abs X is the positive square root of X*X. Matrix.trace is the ordinary trace. Conjugating the trace and using cyclicity shows that the trace of a product of Hermitian matrices is real, so the projections to ℝ preserve the source quotients.",
+          "hypotheses": "n ≥ 1, ρ positive definite at arbitrary scale, A positive semidefinite, B Hermitian, and X = A + iB nonzero.",
+          "reviewer": "site-review-0XA4LY4QBE3_VscBAI5pTflfa_GAEqyM3ofy2ZcaA04",
+          "scope": "The second subquestion of §11.2(5), p. 59 of arXiv:2610.34388v1, by Sami Abdullah Abed, Irina Nikolaeva, and Andrej Novikov. The quantified estimate allows the bound to depend on the dimension. The neighboring questions ask for the exact function, an equality on II₁ factors, and the corresponding variant with B positive semidefinite.",
+          "source_statement": "“Is a bounded on Mₙ(ℂ) independently of ρ?” in §11.2(5), p. 59."
+        },
+        "dependencies": "The target imports Mathlib.Analysis.Matrix.Order and uses the matrix order, trace, C*-algebra absolute value, and real supremum.",
+        "domains": "Complex square matrices of every positive finite size and real quotient values and bounds.",
+        "evidence": {
+          "audit_sha256": "2880229c3c70ef50802fb6c1a0afbb8eab4aef361ec6786422a6e43b76820d63",
+          "owner_pull_request": 1,
+          "proposal_sha256": "88aa0cba08cb6e4b44bad3833af83bb5330bc0e79b14ab810b53c6b8477c17d5"
+        },
+        "nonvacuity": "Take A = I and B = 0 in every positive dimension to get the ratio 1. For a nonzero X, |X| is nonzero positive semidefinite and Tr(ρ|X|) ≥ λ_min(ρ) Tr(|X|) > 0. Once the quotient set has a finite upper bound, real completeness makes its supremum an IsLUB.",
+        "preparer": "site-publication-ddc046861d421c70eb2066c0d39b933f9d954bd6",
+        "reviewer": "site-review-0XA4LY4QBE3_VscBAI5pTflfa_GAEqyM3ofy2ZcaA04",
+        "source_sha256": "d044792f3f8353c6798de32974e35fbaf28c06bf9cd3c2306ce94edd36b020a0",
+        "target_digest": "e12f2f642797906c175467114f53fffd4696bb3670a0fcca34121c3b3c0c2a65"
+      },
       "source": {
         "authors": [
           "Sami Abdullah Abed",
@@ -36,7 +60,7 @@
         "revision": "ddc046861d421c70eb2066c0d39b933f9d954bd6",
         "sha256": "d044792f3f8353c6798de32974e35fbaf28c06bf9cd3c2306ce94edd36b020a0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e12f2f642797906c175467114f53fffd4696bb3670a0fcca34121c3b3c0c2a65"
     }
   }
