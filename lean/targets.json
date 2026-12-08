@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-133735-06C5-AlhasanFawwazDensityBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge1$, let $\\rho$ vary over all positive definite matrices in $M_n(\\mathbb C)$. Define the Alhasan–Fawwaz violation constant by\n$$\na(\\rho)=\\sup\\left\\{\n\\frac{\\operatorname{Tr}(\\rho A)}{\\operatorname{Tr}(\\rho |A+iB|)}\n\\mathrel{\\Big|} A\\ge0,\\ B=B^*,\\ A+iB\\ne0\n\\right\\},\n\\qquad |X|=(X^*X)^{1/2}.\n$$\nDoes every fixed $n$ admit a real constant $C_n\\ge0$ such that $a(\\rho)\\le C_n$ for every positive definite $\\rho$ in that dimension?",
+          "title": "Alhasan–Fawwaz inequality in fixed dimension with a density-independent bound",
+          "value": "A uniform estimate in each matrix size controls the Alhasan–Fawwaz quotient even when the smallest density eigenvalue tends to zero. The question asks for a bound that depends only on the matrix size."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge1$，令 $\\rho$ 遍历 $M_n(\\mathbb C)$ 中的严格正定矩阵。定义 Alhasan–Fawwaz 违反常数\n$$\na(\\rho)=\\sup\\left\\{\n\\frac{\\operatorname{Tr}(\\rho A)}{\\operatorname{Tr}(\\rho |A+iB|)}\n\\mathrel{\\Big|} A\\ge0,\\ B=B^*,\\ A+iB\\ne0\n\\right\\},\n\\qquad |X|=(X^*X)^{1/2}.\n$$\n对每个固定的 $n$，是否存在实数 $C_n\\ge0$，使这一维数下的每个严格正定密度 $\\rho$ 都满足 $a(\\rho)\\le C_n$？",
+          "title": "Alhasan–Fawwaz 不等式在固定维数下与密度无关的上界",
+          "value": "每个矩阵维数上的统一估计，在密度的最小特征值趋近于零时仍控制 Alhasan–Fawwaz 商。所求上界只依赖矩阵维数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sami Abdullah Abed",
+          "Irina Nikolaeva",
+          "Andrej Novikov"
+        ],
+        "locator": "arXiv:2610.34388v1, §11.2(5), p. 59, “Is a bounded on Mₙ(ℂ) independently of ρ?” See §3.1, p. 8, and §5.12, p. 32, for the conventions and definition of a(ρ).",
+        "path": "README.md",
+        "prior_credit": "Alhasan and Fawwaz gave the qualitative trace characterization in 2021. Abed, Nikolaeva and Novikov give bounds depending on the density and prove the dimension-two bound a(ρ)<2 in Proposition 5.44(c). The TrureTuring resolution for issue #22774, frozen at 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea, covers every positive dimension with Cₙ=n.",
+        "revision": "ddc046861d421c70eb2066c0d39b933f9d954bd6",
+        "sha256": "d044792f3f8353c6798de32974e35fbaf28c06bf9cd3c2306ce94edd36b020a0"
+      },
+      "state": "preparing",
+      "target_digest": "e12f2f642797906c175467114f53fffd4696bb3670a0fcca34121c3b3c0c2a65"
+    }
+  }
 }
