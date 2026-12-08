@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The condition 1 ≤ n includes scalar 1 × 1 densities. Proposition 5.44(c) covers all 2 × 2 densities.",
+      "clause": "dimension-and-density",
+      "conclusion": "C is a nonnegative real bound that may depend on n.",
+      "definitions": "Matrix (Fin n) (Fin n) ℂ realizes Mₙ(ℂ). Matrix.PosDef is Hermitian strict positive definiteness.",
+      "dependencies": "Mathlib matrix order supplies the notions of positive semidefiniteness and definiteness.",
+      "hypotheses": "The density is strictly positive at arbitrary positive scale, as in §3.1.",
+      "nonvacuity": "The identity is an admissible positive definite density in each positive dimension.",
+      "quantifiers": "For every positive n, a single C works for every positive definite density on that Mₙ(ℂ).",
+      "scope_and_credit": "The second subquestion of §11.2(5), p. 59 of arXiv:2610.34388v1, by Sami Abdullah Abed, Irina Nikolaeva, and Andrej Novikov. The quantified estimate allows the bound to depend on the dimension. The neighboring questions ask for the exact function, an equality on II₁ factors, and the corresponding variant with B positive semidefinite.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conditions allow A or B to vanish and include singular nonzero A + iB.",
+      "clause": "admissible-matrices",
+      "conclusion": "Every admissible pair supplies its quotient to the set.",
+      "definitions": "PosSemidef expresses A ≥ 0 and IsHermitian expresses B = B*. A + Complex.I • B is the accretive test matrix.",
+      "dependencies": "These are Mathlib matrix predicates and complex scalar multiplication.",
+      "hypotheses": "The exact §5.12 conditions are A positive semidefinite, B Hermitian, and A + iB nonzero.",
+      "nonvacuity": "The identity and zero form an admissible pair in every positive dimension.",
+      "quantifiers": "A and B range over all matrices of the fixed size in the quotient set.",
+      "scope_and_credit": "Abed, Nikolaeva, and Novikov use the Hermitian-B class in §5.12 and inherit the underlying qualitative inequality from Alhasan and Fawwaz. The positive-B variant is posed separately at the end of §11.2(5).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The square-root modulus and strict weighted trace positivity apply to singular nonzero matrices.",
+      "clause": "weighted-trace-and-modulus",
+      "conclusion": "The set contains exactly the source values φρ(A)/φρ(|A + iB|).",
+      "definitions": "The finite-dimensional C*-algebra absolute value CFC.abs X is the positive square root of X*X. Matrix.trace is the ordinary trace. Conjugating the trace and using cyclicity shows that the trace of a product of Hermitian matrices is real, so the projections to ℝ preserve the source quotients.",
+      "dependencies": "Mathlib continuous functional calculus, trace cyclicity and matrix order give these interpretations.",
+      "hypotheses": "The two factors in each trace are Hermitian. The weighted denominator is positive by strict positivity of ρ and nonzero |A + iB|.",
+      "nonvacuity": "Take A = I and B = 0 in every positive dimension to get the ratio 1. For a nonzero X, |X| is nonzero positive semidefinite and Tr(ρ|X|) ≥ λ_min(ρ) Tr(|X|) > 0. Once the quotient set has a finite upper bound, real completeness makes its supremum an IsLUB.",
+      "quantifiers": "Every qualifying pair contributes the corresponding real ratio.",
+      "scope_and_credit": "The conventions are in §3.1, p. 8 and the quotient definition in §5.12, p. 32 of the fixed v1 paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar case has a(ρ) = 1 under the source characterization. The source gives a(ρ) < 2 for n = 2.",
+      "clause": "genuine-supremum-and-bound",
+      "conclusion": "The full source question is the existence of a common finite upper bound. Such a bound and the identity witness entail the extra explicit least-upper-bound clause.",
+      "definitions": "afConstant is sSup of the original quotient set. IsLUB asserts that it is the actual real supremum.",
+      "dependencies": "The real least-upper-bound theorem for nonempty bounded-above sets applies to the quotient set.",
+      "hypotheses": "Positive dimension gives an admissible identity witness. Positive definite ρ makes the denominator strictly positive.",
+      "nonvacuity": "Take A = I and B = 0 in every positive dimension to get the ratio 1. For a nonzero X, |X| is nonzero positive semidefinite and Tr(ρ|X|) ≥ λ_min(ρ) Tr(|X|) > 0. Once the quotient set has a finite upper bound, real completeness makes its supremum an IsLUB.",
+      "quantifiers": "The conclusion applies to each density with the same chosen upper bound in its dimension.",
+      "scope_and_credit": "Proposition 5.44 in v1 gives the density-dependent estimates and a dimension-two uniform bound. The pinned TrureTuring result supplies Cₙ = n for every n ≥ 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "88aa0cba08cb6e4b44bad3833af83bb5330bc0e79b14ab810b53c6b8477c17d5",
+  "repository": "lean4human/L4H-20261208-133735-06C5-AlhasanFawwazDensityBound",
+  "reviewer_operation": "site-review-0XA4LY4QBE3_VscBAI5pTflfa_GAEqyM3ofy2ZcaA04",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The numbered paragraph supplies the complete fixed-dimension question and identifies §5.12 and Proposition 5.44. Sections 3.1 and 5.12 supply every convention used in the frozen source. An upper bound for all a(ρ) in fixed dimension is equivalent to the stated real supremum bound, since the quotient set contains 1 and each quotient has a positive denominator. Proposition 5.44(c) gives the two-dimensional case. The broader quantification over all positive dimensions is the question posed in v1.",
+  "source_digest": "d044792f3f8353c6798de32974e35fbaf28c06bf9cd3c2306ce94edd36b020a0",
+  "target_id": "proposition"
+}
