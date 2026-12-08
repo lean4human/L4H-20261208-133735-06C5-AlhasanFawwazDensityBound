@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge1$, let $\\rho$ vary over all positive definite matrices in $M_n(\\mathbb C)$.",
+      "id": "dimension-and-density",
+      "lean_fragment": "∀ (n : ℕ), 1 ≤ n →\n    ∃ C : ℝ, 0 ≤ C ∧\n      ∀ rho : Matrix (Fin n) (Fin n) ℂ, rho.PosDef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathrel{\\Big|} A\\ge0,\\ B=B^*,\\ A+iB\\ne0",
+      "id": "admissible-matrices",
+      "lean_fragment": "∃ A B : Matrix (Fin n) (Fin n) ℂ,\n    A.PosSemidef ∧ B.IsHermitian ∧ A + Complex.I • B ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{\\operatorname{Tr}(\\rho A)}{\\operatorname{Tr}(\\rho |A+iB|)}",
+      "id": "weighted-trace-and-modulus",
+      "lean_fragment": "q = (rho * A).trace.re / (rho * CFC.abs (A + Complex.I • B)).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every fixed $n$ admit a real constant $C_n\\ge0$ such that $a(\\rho)\\le C_n$ for every positive definite $\\rho$ in that dimension?",
+      "id": "genuine-supremum-and-bound",
+      "lean_fragment": "(afQuotientValues rho).Nonempty ∧\n        IsLUB (afQuotientValues rho) (afConstant rho) ∧ afConstant rho ≤ C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ddc046861d421c70eb2066c0d39b933f9d954bd6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the fixed-dimension question as an upper bound for the genuine real supremum of the original quotient set. It preserves the quantifier order, ordinary trace, arbitrary scale of the density, and all nonzero accretive matrices.",
+      "credit": "Sami Abdullah Abed, Irina Nikolaeva, and Andrej Novikov pose this quantitative question in arXiv:2610.34388v1, §11.2(5), and prove the dimension-two estimate in Proposition 5.44(c). The qualitative trace characterization is credited to H. Alhasan and K. Fawwaz (2021), their reference [2]. The subsequent all-dimension bound Cₙ = n is proved by the fixed TrureTuring declaration linked in the publication.",
+      "motivation": "A bound for the Alhasan–Fawwaz quotient that depends only on matrix size controls the estimate when the spectrum of the positive definite density approaches the singular boundary.",
+      "statement": "For each integer $n\\ge1$, let $\\rho$ vary over all positive definite matrices in $M_n(\\mathbb C)$. Define the Alhasan–Fawwaz violation constant by\n$$\na(\\rho)=\\sup\\left\\{\n\\frac{\\operatorname{Tr}(\\rho A)}{\\operatorname{Tr}(\\rho |A+iB|)}\n\\mathrel{\\Big|} A\\ge0,\\ B=B^*,\\ A+iB\\ne0\n\\right\\},\n\\qquad |X|=(X^*X)^{1/2}.\n$$\nDoes every fixed $n$ admit a real constant $C_n\\ge0$ such that $a(\\rho)\\le C_n$ for every positive definite $\\rho$ in that dimension?",
+      "title": "Alhasan–Fawwaz inequality in fixed dimension with a density-independent bound"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求原商集具有实数上确界，并逐维给出对全部正定密度统一的上界。它保留了通常矩阵迹、密度的任意正尺度以及所有非零增生矩阵。",
+      "credit": "Sami Abdullah Abed、Irina Nikolaeva 和 Andrej Novikov 在 arXiv:2610.34388v1 的 §11.2(5) 提出这一定量问题，并在命题 5.44(c) 证明二维上界。论文参考文献 [2] 将定性迹刻画归功于 H. Alhasan 和 K. Fawwaz（2021）。后续全维数上界 Cₙ = n 见发布所引 TrureTuring 固定声明。",
+      "motivation": "只依赖矩阵维数的上界可以控制 Alhasan–Fawwaz 商，即使正定密度的最小特征值趋近于零。",
+      "statement": "对每个整数 $n\\ge1$，令 $\\rho$ 遍历 $M_n(\\mathbb C)$ 中的严格正定矩阵。定义 Alhasan–Fawwaz 违反常数\n$$\na(\\rho)=\\sup\\left\\{\n\\frac{\\operatorname{Tr}(\\rho A)}{\\operatorname{Tr}(\\rho |A+iB|)}\n\\mathrel{\\Big|} A\\ge0,\\ B=B^*,\\ A+iB\\ne0\n\\right\\},\n\\qquad |X|=(X^*X)^{1/2}.\n$$\n对每个固定的 $n$，是否存在实数 $C_n\\ge0$，使这一维数下的每个严格正定密度 $\\rho$ 都满足 $a(\\rho)\\le C_n$？",
+      "title": "Alhasan–Fawwaz 不等式在固定维数下与密度无关的上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-133735-06C5-AlhasanFawwazDensityBound",
+  "review_scope": {
+    "boundary_cases": "Includes n = 1 and scalar densities, all positive scalings, and singular nonzero tests.",
+    "correspondence": {
+      "conclusion": "For each n, some finite C ≥ 0 bounds the real supremum for every permitted density.",
+      "correspondence": "The quantifier order in wishpool_target_prop selects C before ρ. The definitions express the identical quotient set, and Nonempty and IsLUB make the supremum explicit.",
+      "definitions": "Sections 3.1 and 5.12 determine the density, trace, modulus, admissible pairs, and supremum. The finite-dimensional C*-algebra absolute value CFC.abs X is the positive square root of X*X. Matrix.trace is the ordinary trace. Conjugating the trace and using cyclicity shows that the trace of a product of Hermitian matrices is real, so the projections to ℝ preserve the source quotients.",
+      "hypotheses": "n ≥ 1, ρ positive definite at arbitrary scale, A positive semidefinite, B Hermitian, and X = A + iB nonzero.",
+      "reviewer": "site-review-0XA4LY4QBE3_VscBAI5pTflfa_GAEqyM3ofy2ZcaA04",
+      "scope": "The second subquestion of §11.2(5), p. 59 of arXiv:2610.34388v1, by Sami Abdullah Abed, Irina Nikolaeva, and Andrej Novikov. The quantified estimate allows the bound to depend on the dimension. The neighboring questions ask for the exact function, an equality on II₁ factors, and the corresponding variant with B positive semidefinite.",
+      "source_statement": "“Is a bounded on Mₙ(ℂ) independently of ρ?” in §11.2(5), p. 59."
+    },
+    "dependencies": "The target imports Mathlib.Analysis.Matrix.Order and uses the matrix order, trace, C*-algebra absolute value, and real supremum.",
+    "domains": "Complex square matrices of every positive finite size and real quotient values and bounds.",
+    "nonvacuity": "Take A = I and B = 0 in every positive dimension to get the ratio 1. For a nonzero X, |X| is nonzero positive semidefinite and Tr(ρ|X|) ≥ λ_min(ρ) Tr(|X|) > 0. Once the quotient set has a finite upper bound, real completeness makes its supremum an IsLUB.",
+    "preparer": "site-publication-ddc046861d421c70eb2066c0d39b933f9d954bd6",
+    "reviewer": "site-review-0XA4LY4QBE3_VscBAI5pTflfa_GAEqyM3ofy2ZcaA04",
+    "source_sha256": "d044792f3f8353c6798de32974e35fbaf28c06bf9cd3c2306ce94edd36b020a0",
+    "target_digest": "e12f2f642797906c175467114f53fffd4696bb3670a0fcca34121c3b3c0c2a65"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sami Abdullah Abed",
+      "Irina Nikolaeva",
+      "Andrej Novikov"
+    ],
+    "locator": "arXiv:2610.34388v1, §11.2(5), p. 59, “Is a bounded on Mₙ(ℂ) independently of ρ?” See §3.1, p. 8, and §5.12, p. 32, for the conventions and definition of a(ρ).",
+    "path": "README.md",
+    "prior_credit": "Alhasan and Fawwaz gave the qualitative trace characterization in 2021. Abed, Nikolaeva and Novikov give bounds depending on the density and prove the dimension-two bound a(ρ)<2 in Proposition 5.44(c). The TrureTuring resolution for issue #22774, frozen at 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea, covers every positive dimension with Cₙ=n.",
+    "revision": "ddc046861d421c70eb2066c0d39b933f9d954bd6",
+    "sha256": "d044792f3f8353c6798de32974e35fbaf28c06bf9cd3c2306ce94edd36b020a0"
+  },
+  "source_digest": "d044792f3f8353c6798de32974e35fbaf28c06bf9cd3c2306ce94edd36b020a0",
+  "sources": {
+    "README.md": {
+      "sha256": "d044792f3f8353c6798de32974e35fbaf28c06bf9cd3c2306ce94edd36b020a0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\n\nopen scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator\n\n/-- The quotients in §5.12, with the usual unnormalized matrix trace. -/\ndef afQuotientValues {n : ℕ} (rho : Matrix (Fin n) (Fin n) ℂ) : Set ℝ :=\n  {q | ∃ A B : Matrix (Fin n) (Fin n) ℂ,\n    A.PosSemidef ∧ B.IsHermitian ∧ A + Complex.I • B ≠ 0 ∧\n      q = (rho * A).trace.re / (rho * CFC.abs (A + Complex.I • B)).trace.re}\n\n/-- The Alhasan–Fawwaz violation quantity a(ρ). -/\nnoncomputable def afConstant {n : ℕ} (rho : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  sSup (afQuotientValues rho)\n\n/-- Abed, Nikolaeva and Novikov, §11.2(5), fixed-dimensional boundedness. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n →\n    ∃ C : ℝ, 0 ≤ C ∧\n      ∀ rho : Matrix (Fin n) (Fin n) ℂ, rho.PosDef →\n        (afQuotientValues rho).Nonempty ∧\n        IsLUB (afQuotientValues rho) (afConstant rho) ∧ afConstant rho ≤ C\n",
+    "state": "preparing",
+    "target_digest": "e12f2f642797906c175467114f53fffd4696bb3670a0fcca34121c3b3c0c2a65"
+  },
+  "target_id": "proposition"
+}
